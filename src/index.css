@@ -1,0 +1,126 @@
+/* ============================================================
+   BichoCoin — Estilos globais e variáveis
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+:root {
+  /* Cores */
+  --black: #0a0a0a;
+  --black-matte: #111111;
+  --purple-deep: #1A0F3C;
+  --purple-mid: #2D1B69;
+  --purple-light: #4A2D8A;
+  --purple-glow: rgba(45, 27, 105, 0.4);
+  --gold: #FFD700;
+  --gold-dark: #B8860B;
+  --gold-mid: #DAA520;
+  --gold-light: #FFC107;
+  --white: #F5F5F5;
+  --white-soft: #E0E0E0;
+  --green-solana: #14F195;
+  --green-solana-dark: #0FD17E;
+  --gray-dark: #1a1a2e;
+  --gray-mid: #2a2a3e;
+  --gray-light: #999;
+
+  /* Tipografia */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Espaçamento */
+  --section-padding: 100px 0;
+  --container-width: 1200px;
+
+  /* Transições */
+  --transition-fast: 0.2s ease;
+  --transition-mid: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Bordas */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--gold-light);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 60px 0;
+  }
+  .container {
+    padding: 0 16px;
+  }
+}

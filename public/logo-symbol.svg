@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="gS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="30%" stop-color="#FFC107"/>
+      <stop offset="70%" stop-color="#DAA520"/>
+      <stop offset="100%" stop-color="#B8860B"/>
+    </linearGradient>
+    <linearGradient id="pS" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1B69"/>
+      <stop offset="100%" stop-color="#1A0F3C"/>
+    </linearGradient>
+    <filter id="gGlow">
+      <feGaussianBlur stdDeviation="0.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="50" cy="50" r="48" fill="url(#pS)" stroke="url(#gS)" stroke-width="2.5"/>
+
+  <g fill="url(#gS)" opacity="0.85">
+    <rect x="47" y="1" width="6" height="6" rx="1.5"/>
+    <rect x="47" y="93" width="6" height="6" rx="1.5"/>
+    <rect x="1" y="47" width="6" height="6" rx="1.5"/>
+    <rect x="93" y="47" width="6" height="6" rx="1.5"/>
+  </g>
+
+  <circle cx="50" cy="50" r="39" fill="none" stroke="url(#gS)" stroke-width="1" stroke-dasharray="3.5 2.5" opacity="0.5"/>
+  <circle cx="50" cy="50" r="35" fill="none" stroke="url(#gS)" stroke-width="0.5" opacity="0.25"/>
+
+  <g transform="translate(50,47) scale(0.5)" filter="url(#gGlow)">
+    <path d="M0,-30 C-10,-30 -20,-22 -24,-12 C-28,-2 -26,10 -22,18 L-14,28 L-4,24 L0,30 L4,24 L14,28 L22,18 C26,10 28,-2 24,-12 C20,-22 10,-30 0,-30Z" fill="url(#gS)" opacity="0.95"/>
+    <path d="M-22,18 C-30,14 -44,4 -52,-8 C-56,-15 -54,-20 -48,-18 C-40,-16 -32,-10 -24,-12 C-20,-6 -22,8 -22,18Z" fill="url(#gS)" opacity="0.65"/>
+    <path d="M22,18 C30,14 44,4 52,-8 C56,-15 54,-20 48,-18 C40,-16 32,-10 24,-12 C20,-6 22,8 22,18Z" fill="url(#gS)" opacity="0.65"/>
+    <circle cx="0" cy="-34" r="9" fill="url(#gS)"/>
+    <path d="M0,-30 L-5,-40 L0,-46 L5,-40 Z" fill="#B8860B" opacity="0.9"/>
+    <circle cx="-3.5" cy="-36" r="2" fill="#1A0F3C"/>
+    <circle cx="3.5" cy="-36" r="2" fill="#1A0F3C"/>
+    <path d="M-10,28 L-16,46 L-8,40 L0,50 L8,40 L16,46 L10,28 Z" fill="url(#gS)" opacity="0.5"/>
+  </g>
+</svg>
