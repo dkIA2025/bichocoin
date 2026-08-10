@@ -1,35 +1,60 @@
-const STEPS = [
+import { useI18n } from "../i18n/I18nProvider";
+
+const STEPS_PT = [
   {
-    title: "Learn about the official token",
-    desc: "Find the correct BichoCoin token address on the project's official channels.",
+    title: "Conecte sua carteira",
+    desc: "Use Phantom ou Solflare na rede Solana. Sem carteira não há aposta — tudo acontece on-chain.",
   },
   {
-    title: "Verify the public address",
-    desc: "Check the contract address on Solscan or another trusted blockchain explorer.",
+    title: "Escolha um dos 25 bichos",
+    desc: "Selecione seu bicho (Avestruz, Águia, Burro... até a Vaca). Cada rodada abre com um compromisso de resultado assinado pelo operador.",
   },
   {
-    title: "Connect a compatible wallet",
-    desc: "Use a wallet that supports the Solana network, such as Phantom or Solflare.",
+    title: "Faça sua aposta em SOL",
+    desc: "Envie a aposta real na blockchain. O valor vai para o tesouro do jogo (PDA on-chain) e fica registrado de forma irreversível.",
   },
   {
-    title: "Choose an animal",
-    desc: "Select from the 25 traditional animals to participate in the interactive experience.",
+    title: "O operador revela o sorteio",
+    desc: "Usamos esquema commit-reveal: o resultado só é conhecido após o compromisso ser revelado e validado on-chain. Sem truque possível.",
   },
   {
-    title: "Track verifiable results",
-    desc: "All results are recorded on-chain, ensuring full transparency.",
+    title: "Receba o prêmio se acertar",
+    desc: "Quem acerta o bicho ganha o prêmio automaticamente, pago pelo contrato direto para sua carteira. Sem intermediário.",
+  },
+];
+
+const STEPS_EN = [
+  {
+    title: "Connect your wallet",
+    desc: "Use Phantom or Solflare on Solana. No wallet, no bet — everything happens on-chain.",
+  },
+  {
+    title: "Pick one of the 25 animals",
+    desc: "Choose your animal (Ostrich, Eagle, Donkey... up to the Cow). Each round opens with a result commitment signed by the operator.",
+  },
+  {
+    title: "Place your SOL bet",
+    desc: "Send the real bet on the blockchain. The amount goes to the game treasury (on-chain PDA) and is recorded irreversibly.",
+  },
+  {
+    title: "The operator reveals the draw",
+    desc: "We use a commit-reveal scheme: the result is only known after the commitment is revealed and validated on-chain. No tricks possible.",
+  },
+  {
+    title: "Get the prize if you win",
+    desc: "Whoever picks the right animal wins the prize automatically, paid by the contract straight to your wallet. No middleman.",
   },
 ];
 
 export function HowItWorks() {
+  const { t, lang } = useI18n();
+  const STEPS = lang === "pt" ? STEPS_PT : STEPS_EN;
   return (
     <section className="how-it-works" id="how-it-works">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-header__title">How it will work</h2>
-          <p className="section-header__subtitle">
-            A future vision of the BichoCoin experience on the Solana blockchain
-          </p>
+          <h2 className="section-header__title">{t("how.title")}</h2>
+          <p className="section-header__subtitle">{t("how.subtitle")}</p>
         </div>
 
         <div className="steps">
@@ -47,10 +72,7 @@ export function HowItWorks() {
           ))}
         </div>
 
-        <p className="how-it-works__notice">
-          Participation features, draws, and payments are not yet available
-          in this demonstrative version.
-        </p>
+        <p className="how-it-works__notice">{t("how.notice")}</p>
       </div>
     </section>
   );

@@ -36,17 +36,17 @@ export function Countdown() {
   return (
     <section className="countdown" id="countdown">
       <div className="container">
-        <p className="countdown__label">Next phase begins in:</p>
+        <p className="countdown__label">Próxima fase começa em:</p>
 
         {timeLeft ? (
           <div className="countdown__grid">
             <div className="countdown__unit">
               <div className="countdown__number">{pad(timeLeft.days)}</div>
-              <div className="countdown__text">Days</div>
+              <div className="countdown__text">Dias</div>
             </div>
             <div className="countdown__unit">
               <div className="countdown__number">{pad(timeLeft.hours)}</div>
-              <div className="countdown__text">Hours</div>
+              <div className="countdown__text">Horas</div>
             </div>
             <div className="countdown__unit">
               <div className="countdown__number">{pad(timeLeft.minutes)}</div>
@@ -54,11 +54,11 @@ export function Countdown() {
             </div>
             <div className="countdown__unit">
               <div className="countdown__number">{pad(timeLeft.seconds)}</div>
-              <div className="countdown__text">Sec</div>
+              <div className="countdown__text">Seg</div>
             </div>
           </div>
         ) : (
-          <p className="countdown__finished">Next phase has begun.</p>
+          <p className="countdown__finished">A próxima fase já começou.</p>
         )}
       </div>
     </section>

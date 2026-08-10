@@ -1,0 +1,28 @@
+# Gera a IDL do programa Anchor (precisa do anchor-cli)
+FROM rust:1.85-bookworm
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential pkg-config libssl-dev protobuf-compiler ca-certificates curl git \
+    && rm -rf /var/lib/apt/lists/*
+
+# platform-tools v1.54 (rustc >=1.85)
+ENV PLATFORM_TOOLS_VERSION=v1.54
+RUN cd /opt && \
+    curl -sSfL "https://github.com/anza-xyz/platform-tools/releases/download/${PLATFORM_TOOLS_VERSION}/platform-tools-linux-aarch64.tar.bz2" -o pt.tar.bz2 && \
+    mkdir -p platform-tools && \
+    tar -xjf pt.tar.bz2 -C platform-tools --strip-components=1 && \
+    rm pt.tar.bz2
+
+ENV PATH="/opt/platform-tools/rust/bin:$PATH"
+ENV HOME=/root
+
+# Instala o anchor-cli (gera IDL + types)
+RUN cargo install anchor-cli --version 0.32.1 --locked
+
+WORKDIR /build
+COPY . /build
+
+RUN anchor idl build --program-name bichocoin-game 2>&1 | tail -20 || anchor idl build 2>&1 | tail -20
+RUN ls -la target/idl/ 2>&1
+
+CMD ["sh"]

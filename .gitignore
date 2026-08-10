@@ -23,3 +23,16 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Anchor/Solana build artifacts (large, regenerable via Docker)
+target/
+.anchor/
+
+# Backend prize data (bets.json — dados locais)
+.prize/
+
+# Video generation artifacts (ffmpeg frames, temp)
+.video/
+
+# OS
+Thumbs.db

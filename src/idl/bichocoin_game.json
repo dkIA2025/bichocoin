@@ -1,0 +1,136 @@
+{
+  "address": "G4yru3VM6FL8roMxaLQtFJaqYDmn1PNne9Jj3YJnxGqq",
+  "metadata": {
+    "name": "bichocoin_game",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "BichoCoin on-chain commit-reveal game"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "accounts": [
+        { "name": "authority", "writable": true, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "entryFee", "type": "u64" },
+        { "name": "prizeAmount", "type": "u64" }
+      ]
+    },
+    {
+      "name": "commitRound",
+      "accounts": [
+        { "name": "authority", "writable": false, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false }
+      ],
+      "args": [
+        { "name": "round", "type": "u64" },
+        { "name": "committedHash", "type": { "array": ["u8", 32] } }
+      ]
+    },
+    {
+      "name": "placeBet",
+      "accounts": [
+        { "name": "better", "writable": true, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false },
+        { "name": "bet", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "round", "type": "u64" },
+        { "name": "animal", "type": "u8" }
+      ]
+    },
+    {
+      "name": "revealRound",
+      "accounts": [
+        { "name": "authority", "writable": false, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false }
+      ],
+      "args": [
+        { "name": "round", "type": "u64" },
+        { "name": "secret", "type": "bytes" }
+      ]
+    },
+    {
+      "name": "claimPrize",
+      "accounts": [
+        { "name": "better", "writable": true, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false },
+        { "name": "bet", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "round", "type": "u64" }
+      ]
+    },
+    {
+      "name": "nextRound",
+      "accounts": [
+        { "name": "authority", "writable": false, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "round", "type": "u64" }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "accounts": [
+        { "name": "authority", "writable": false, "signer": true },
+        { "name": "gameState", "writable": true, "signer": false },
+        { "name": "systemProgram", "writable": false, "signer": false }
+      ],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "gameState",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "authority", "type": "pubkey" },
+          { "name": "entryFee", "type": "u64" },
+          { "name": "prizeAmount", "type": "u64" },
+          { "name": "round", "type": "u64" },
+          { "name": "phase", "type": "u8" },
+          { "name": "committedHash", "type": { "array": ["u8", 32] } },
+          { "name": "winningAnimal", "type": "u8" },
+          { "name": "betsInRound", "type": "u64" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    },
+    {
+      "name": "bet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "better", "type": "pubkey" },
+          { "name": "round", "type": "u64" },
+          { "name": "animal", "type": "u8" },
+          { "name": "claimed", "type": "bool" },
+          { "name": "bump", "type": "u8" }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    { "code": 6000, "name": "Unauthorized", "msg": "Unauthorized" },
+    { "code": 6001, "name": "InvalidPhase", "msg": "InvalidPhase" },
+    { "code": 6002, "name": "InvalidAnimal", "msg": "InvalidAnimal" },
+    { "code": 6003, "name": "RoundMismatch", "msg": "RoundMismatch" },
+    { "code": 6004, "name": "HashMismatch", "msg": "HashMismatch" },
+    { "code": 6005, "name": "NoCommitYet", "msg": "NoCommitYet" },
+    { "code": 6006, "name": "NotAWinner", "msg": "NotAWinner" },
+    { "code": 6007, "name": "AlreadyClaimed", "msg": "AlreadyClaimed" },
+    { "code": 6008, "name": "NotYourBet", "msg": "NotYourBet" },
+    { "code": 6009, "name": "InvalidAmount", "msg": "InvalidAmount" }
+  ]
+}

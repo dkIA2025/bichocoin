@@ -1,0 +1,37 @@
+# Deploy do backend de prêmio BichoCoin no Render (plano free).
+# Docs: https://render.com/docs/deploy-node-express-app
+#
+# Passos no painel do Render:
+# 1. New > Blueprint > aponte pro repo do GitHub (ou New > Web Service > connect repo).
+# 2. O render.yaml abaixo já define o serviço.
+# 3. Defina as variáveis de ambiente (Environment) — ESPECIALMENTE BICHO_KEYPAIR_JSON
+#    com o conteúdo do seu ~/.config/solana/id.json (array JSON da keypair da tesouraria).
+#    e BICHO_TREASURY = 2AvBR74Xv5V1sfZuVQ2TgS6CnEeG4oCRLveWDSTspHk2.
+# 4. A tesouraria PRECISA de SOL para pagar prêmios (deposite SOL nela).
+#
+# Após o deploy, copie a URL (ex: https://bichocoin-prize.onrender.com)
+# e cole em src/config/project.ts -> prizeApiUrl.
+
+services:
+  - type: web
+    name: bichocoin-prize
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm run server
+    healthCheckPath: /api/bets
+    envVars:
+      - key: BICHO_NETWORK
+        value: mainnet-beta
+      - key: BICHO_TREASURY
+        value: 2AvBR74Xv5V1sfZuVQ2TgS6CnEeG4oCRLveWDSTspHk2
+      - key: BICHO_PORT
+        value: "3000"
+      - key: BICHO_PRIZE_MULT
+        value: "20"
+      - key: BICHO_MONITOR_MS
+        value: "15000"
+      - key: BICHO_KEYPAIR_JSON
+        sync: false   # preencha manualmente no painel (secret)

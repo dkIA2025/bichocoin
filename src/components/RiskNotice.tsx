@@ -1,21 +1,25 @@
-import { PROJECT } from "../config/project";
+import { useI18n } from "../i18n/I18nProvider";
 
 export function RiskNotice() {
+  const { t, lang } = useI18n();
   return (
     <section className="risk" id="risk-notice">
       <div className="container">
         <div className="risk__content">
-          <h2 className="risk__title">Risk disclaimer</h2>
-          <p className="risk__text">
-            {PROJECT.name} is an experimental project. Crypto assets are highly volatile
-            and may lose part or all of their value. Purchasing {PROJECT.ticker} does not
-            represent corporate participation, guaranteed returns, or a promise of
-            appreciation. Check the rules applicable in your region before participating.
-          </p>
+          <h2 className="risk__title">{t("risk.title")}</h2>
+          <p className="risk__text">{t("risk.text")}</p>
           <div className="risk__badges">
-            <span className="risk__badge">Content for ages 18+</span>
-            <span className="risk__badge">Do not use funds needed for essential expenses</span>
-            <span className="risk__badge">Betting features not active in this version</span>
+            <span className="risk__badge">
+              {lang === "pt" ? "Conteúdo para maiores de 18 anos" : "18+ only"}
+            </span>
+            <span className="risk__badge">
+              {lang === "pt"
+                ? "Não use recursos necessários para despesas essenciais"
+                : "Do not use funds needed for essential expenses"}
+            </span>
+            <span className="risk__badge">
+              {lang === "pt" ? "Apostas reais na blockchain Solana" : "Real bets on the Solana blockchain"}
+            </span>
           </div>
         </div>
       </div>

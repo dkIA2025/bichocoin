@@ -1,35 +1,35 @@
-const CARDS = [
-  {
-    icon: "\u{1F3DF}",
-    title: "Brazilian culture",
-    text: "Inspired by the tradition of the 25 animals, a cultural heritage that has been part of Brazilian popular identity for over a century.",
-  },
-  {
-    icon: "\u{26A1}",
-    title: "Solana technology",
-    text: "Built on the Solana blockchain, chosen for its transaction speed, low fees, and growing Web3 ecosystem.",
-  },
-  {
-    icon: "\u{1F50D}",
-    title: "Verifiable transparency",
-    text: "All token operations are recorded on-chain, enabling public and auditable verification by anyone.",
-  },
-  {
-    icon: "\u{1F4F1}",
-    title: "Digital experience",
-    text: "A new way to interact with the animal culture, combining tradition with blockchain technology. Future features still in development.",
-  },
-];
+import { useI18n } from "../i18n/I18nProvider";
 
 export function About() {
+  const { t } = useI18n();
+  const CARDS = [
+    {
+      icon: "🏟️",
+      title: t("about.c1.t"),
+      text: t("about.c1.d"),
+    },
+    {
+      icon: "⚡",
+      title: t("about.c2.t"),
+      text: t("about.c2.d"),
+    },
+    {
+      icon: "🔍",
+      title: t("about.c3.t"),
+      text: t("about.c3.d"),
+    },
+    {
+      icon: "📱",
+      title: t("about.c4.t"),
+      text: t("about.c4.d"),
+    },
+  ];
   return (
     <section className="about" id="about">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-header__title">About the project</h2>
-          <p className="section-header__subtitle">
-            Discover the pillars behind the BichoCoin vision
-          </p>
+          <h2 className="section-header__title">{t("about.title")}</h2>
+          <p className="section-header__subtitle">{t("about.subtitle")}</p>
         </div>
 
         <div className="about__grid">

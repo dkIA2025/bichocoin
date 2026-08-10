@@ -3,53 +3,53 @@ import { PROJECT } from "../config/project";
 const PHASES = [
   {
     phase: 1,
-    title: "Identity & prototype",
+    title: "Identidade & protótipo",
     status: PROJECT.roadmapStatus.phase1,
     items: [
-      "BichoCoin brand",
+      "Marca BichoCoin",
       "Logo",
-      "Institutional website",
-      "Usability testing",
+      "Site institucional",
+      "Testes de usabilidade",
     ],
   },
   {
     phase: 2,
-    title: "Public presence",
+    title: "Presença pública",
     status: PROJECT.roadmapStatus.phase2,
     items: [
-      "Website publication",
-      "Official token address",
-      "Verifiable links",
-      "Official channels",
+      "Publicação do site",
+      "Endereço oficial do token",
+      "Links verificáveis",
+      "Canais oficiais",
     ],
   },
   {
     phase: 3,
-    title: "Technical demonstration",
+    title: "Demonstração técnica",
     status: PROJECT.roadmapStatus.phase3,
     items: [
-      "Prototype with no real money",
-      "Solana Devnet testing",
-      "25 animals interface",
-      "Demonstrative history",
+      "Protótipo sem dinheiro real",
+      "Testes na Solana Devnet",
+      "Interface dos 25 bichos",
+      "Histórico demonstrativo",
     ],
   },
   {
     phase: 4,
-    title: "Security & compliance",
+    title: "Segurança & conformidade",
     status: PROJECT.roadmapStatus.phase4,
     items: [
-      "Technical review",
-      "Legal analysis",
-      "Contract audit",
-      "Official wallet disclosure",
+      "Revisão técnica",
+      "Análise jurídica",
+      "Auditoria de contrato",
+      "Divulgação da carteira oficial",
     ],
   },
 ];
 
 function statusLabel(status: string) {
-  if (status === "in-progress") return { text: "In development", cls: "phase__status--progress" };
-  return { text: "Planned", cls: "phase__status--planned" };
+  if (status === "in-progress") return { text: "Em desenvolvimento", cls: "phase__status--progress" };
+  return { text: "Planejado", cls: "phase__status--planned" };
 }
 
 export function Roadmap() {
@@ -59,7 +59,7 @@ export function Roadmap() {
         <div className="section-header">
           <h2 className="section-header__title">Roadmap</h2>
           <p className="section-header__subtitle">
-            The planned path for BichoCoin on the blockchain
+            O caminho planejado para a BichoCoin na blockchain
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export function Roadmap() {
               <div className={`phase${p.status === "in-progress" ? " phase--active" : ""}`} key={p.phase}>
                 <span className={`phase__status ${s.cls}`}>{s.text}</span>
                 <h3 className="phase__title">
-                  Phase {p.phase} — {p.title}
+                  Fase {p.phase} — {p.title}
                 </h3>
                 <ul className="phase__items">
                   {p.items.map((item) => (

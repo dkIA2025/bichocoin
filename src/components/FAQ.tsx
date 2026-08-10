@@ -12,9 +12,9 @@ export function FAQ() {
     <section className="faq" id="faq">
       <div className="container">
         <div className="section-header">
-          <h2 className="section-header__title">Frequently asked questions</h2>
+          <h2 className="section-header__title">Perguntas frequentes</h2>
           <p className="section-header__subtitle">
-            Get your questions about the BichoCoin project answered
+            Tire suas dúvidas sobre o projeto BichoCoin
           </p>
         </div>
 
